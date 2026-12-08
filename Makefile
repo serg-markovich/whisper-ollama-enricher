@@ -86,7 +86,11 @@ clean:
 	find . -type d -name __pycache__ -exec rm -rf {} + 2>/dev/null || true
 	find . -name "*.pyc" -delete
 
-verify: lint test
+# Lint + tests in a local dev venv (.venv); needs no `make install`. The single check for agents.
+verify:
+	@test -x .venv/bin/pytest || (python3 -m venv .venv && .venv/bin/pip install -q -r requirements-dev.txt)
+	.venv/bin/ruff check src/ tests/
+	INBOX_PATH=/tmp/inbox VAULT_PATH=/tmp/vault .venv/bin/pytest tests/ -q
 	@git ls-files --error-unmatch .env 2>/dev/null && echo "FATAL: .env is tracked" && exit 1 || true
 	@echo "✓ All checks passed"
 

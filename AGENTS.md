@@ -13,8 +13,8 @@ Plain Python modules (`src/*.py` + `bin/run.py`); no framework, no async, no DB,
 - Do not add `pyproject.toml`, frameworks, async, or cloud LLM APIs without asking.
 
 ## Commands
-- Verify (lint + tests): `make verify`
-- Tests only: `make test` · Lint only: `make lint`
+- Verify (lint + tests; creates `.venv` from `requirements-dev.txt` on first run): `make verify`
+- `make test` / `make lint` use the installed venv and need a prior `make install`; agents use `make verify`.
 - Single scan without watcher: `make once`
 - `make install` changes the system (venv, systemd/launchd unit): run only when asked.
 
@@ -45,5 +45,5 @@ After work that changes state, update §Now / §Next.
 - Docs and commits in English. Conventional Commits (`feat:`, `fix:`, `docs:`, `ci:`, `chore:`).
 - Never read, print, or commit `.env`, keys, or tokens.
 - Small, scoped changes; do not refactor unrelated code.
-- Behavior change → add or update a test; user-visible change → update docs.
+- Behavior change → add or update a test where the repo has tests; user-visible change → update docs.
 - Do not push, merge, tag, or release unless asked. Cloud/remote session: work on a branch, open a PR.
